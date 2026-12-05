@@ -1,0 +1,6 @@
+{
+  "name": "Refinery OTS",
+  "description": "Industrial oil refinery operator training simulator for ACET chemical engineering students covering heat exchanger startup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

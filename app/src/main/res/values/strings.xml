@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">Refinery OTS</string>
+    <string name="mission_badge">MISSION 01 · UNIT E-101</string>
+    <string name="mission_title">Crude Oil Preheating — Heat Exchanger Start-up</string>
+    <string name="mission_brief">Bring 30°C cold crude safely to 120°C before entering Atmospheric Distillation Column C-101.</string>
+    <string name="sop_toggle_label">SOP Guide</string>
+    <string name="status_idle">STANDBY</string>
+    <string name="status_running">ONLINE</string>
+    <string name="status_completed">STABILIZED</string>
+    <string name="status_tripped">ESD TRIP</string>
+
+    <string name="btn_start_mission">Start Mission</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_pump_on">PUMP P-101: ON</string>
+    <string name="btn_pump_off">PUMP P-101: OFF</string>
+    <string name="btn_retry_mission">Reset &amp; Retry</string>
+    <string name="btn_close">Review Panel</string>
+
+    <string name="section_plant_pid">PLANT P&amp;ID SCHEMATIC · E-101 PREHEAT TRAIN</string>
+    <string name="section_hmi_panel">OPERATOR DCS / HMI CONSOLE</string>
+    <string name="section_alarms">DCS ALARM ANNUNCIATOR</string>
+    <string name="section_score">PERFORMANCE METRICS</string>
+
+    <string name="label_crude_temp">CRUDE OUTLET TEMP</string>
+    <string name="label_shell_pressure">SHELL PRESSURE</string>
+    <string name="label_crude_flow">CRUDE FLOW</string>
+    <string name="label_hot_fluid_valve">HOT FLUID VALVE (FCV-101)</string>
+    <string name="label_temp_rate">RATE ΔT</string>
+    <string name="label_target_temp">TARGET 120°C</string>
+
+    <string name="label_safety">SAFETY</string>
+    <string name="label_efficiency">EFFICIENCY</string>
+    <string name="label_time_taken">TIME TAKEN</string>
+
+    <string name="alarm_clear_title">ALL PROCESS PARAMETERS NOMINAL</string>
+    <string name="alarm_clear_subtitle">No active warnings or interlock trips.</string>
+
+    <string name="alarm_thermal_shock">Thermal shock risk</string>
+    <string name="alarm_overpressure">Overpressure alarm</string>
+    <string name="alarm_dry_running">Dry running / pump damage</string>
+
+    <string name="sop_step_1">1. Tap Start Mission, then switch Charge Pump P-101 ON to establish crude flow.</string>
+    <string name="sop_step_2">2. Crack Hot Fluid Valve FCV-101 gradually (15–20% increments) so ΔT stays below 15°C/step.</string>
+    <string name="sop_step_3">3. Keep Shell Pressure ≤ 12.0 bar and let crude outlet stabilize at 120°C.</string>
+
+    <string name="success_title">Startup Complete — 120°C Target Reached</string>
+    <string name="success_why_heading">Why This Matters in a Real Refinery</string>
+    <string name="success_why_body">Preheating cold crude in shell-and-tube exchanger E-101 recovers waste heat from hot distillation side-streams before the crude enters the fired furnace and Column C-101. Every degree gained here directly cuts furnace fuel gas consumption and operating cost. Controlled ramping also protects tube-sheets from thermal shock and prevents sudden flashing or tray upset inside the distillation column.</string>
+
+    <string name="failure_title">Emergency Shutdown (ESD) Activated</string>
+    <string name="failure_mistake_heading">Operator Mistake Detected</string>
+    <string name="failure_consequence_heading">Real-World Refinery Consequence</string>
+</resources>
