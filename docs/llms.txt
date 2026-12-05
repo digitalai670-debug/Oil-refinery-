@@ -1,0 +1,11 @@
+# Refinery OTS — Crude Oil Preheating & Heat Exchanger Simulator
+
+> An offline native Android (Kotlin & Jetpack Compose) Operator Training Simulator (OTS) for Associate Chemical Engineering (ACET) students to practice Distributed Control System (DCS) startup of Shell-and-Tube Heat Exchanger E-101 upstream of Atmospheric Distillation Column C-101.
+
+## Direct APK Download
+- [Download Refinery OTS v1.0 Android APK](https://github.com/digitalai670-debug/Oil-refinery-/releases/latest/download/Refinery-OTS-v1.0.apk): Direct release APK for Android 7.0+ (API 24+).
+- [GitHub Releases](https://github.com/digitalai670-debug/Oil-refinery-/releases): All APK releases and SHA-256 checksums.
+
+## Core Simulation Specs
+- [Landing Page](https://digitalai670-debug.github.io/Oil-refinery-/): Full overview, DCS controls, safety interlocks (`TAH-101`, `PAH-101`, `PSL-101`), SOP walkthrough, and FAQ.
+- [Source Repository](https://github.com/digitalai670-debug/Oil-refinery-): Kotlin/Jetpack Compose source code and physics unit tests.

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oil Refinery Simulator APK — Refinery OTS Heat Exchanger</title>
+  <meta name="description" content="Download Refinery OTS Android APK free. Practice crude oil preheating, DCS controls, and heat exchanger E-101 startup offline for ACET students.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#161625">
+  <link rel="canonical" href="https://digitalai670-debug.github.io/Oil-refinery-/">
+  <link rel="icon" type="image/png" href="https://digitalai670-debug.github.io/Oil-refinery-/assets/refinery-ots-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Refinery OTS">
+  <meta property="og:title" content="Oil Refinery Simulator APK — Refinery OTS Heat Exchanger">
+  <meta property="og:description" content="Free offline Android Operator Training Simulator for ACET chemical engineering students. Master heat exchanger E-101 startup, DCS controls, and safety interlocks.">
+  <meta property="og:url" content="https://digitalai670-debug.github.io/Oil-refinery-/">
+  <meta property="og:image" content="https://digitalai670-debug.github.io/Oil-refinery-/assets/refinery-ots-icon.png">
+  <meta property="og:image:alt" content="Refinery OTS Android App Icon">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Oil Refinery Simulator APK — Refinery OTS Heat Exchanger">
+  <meta name="twitter:description" content="Download Refinery OTS Android APK free. Practice crude oil preheating and DCS heat exchanger E-101 startup offline.">
+  <meta name="twitter:image" content="https://digitalai670-debug.github.io/Oil-refinery-/assets/refinery-ots-icon.png">
+
+  <!-- Structured Data: SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Refinery OTS",
+        "alternateName": "Refinery OTS — Heat Exchanger Start-up Simulator",
+        "operatingSystem": "Android 7.0+",
+        "applicationCategory": "EducationalApplication",
+        "softwareVersion": "1.0",
+        "description": "An offline native Android (Kotlin and Jetpack Compose) Operator Training Simulator for Associate Chemical Engineering (ACET) students covering crude oil preheating in Shell-and-Tube Heat Exchanger E-101 upstream of Atmospheric Distillation Column C-101.",
+        "url": "https://digitalai670-debug.github.io/Oil-refinery-/",
+        "downloadUrl": "https://github.com/digitalai670-debug/Oil-refinery-/releases/latest/download/Refinery-OTS-v1.0.apk",
+        "installUrl": "https://github.com/digitalai670-debug/Oil-refinery-/releases/latest",
+        "image": "https://digitalai670-debug.github.io/Oil-refinery-/assets/refinery-ots-icon.png",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "digitalai670-debug",
+          "url": "https://github.com/digitalai670-debug"
+        },
+        "codeRepository": "https://github.com/digitalai670-debug/Oil-refinery-"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I download and install the Refinery OTS Android APK?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tap the Download Refinery OTS APK button on this page to download Refinery-OTS-v1.0.apk from GitHub Releases. Open the downloaded APK file on any Android 7.0 (API 24) or higher phone and allow installation from your browser or file manager if prompted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Refinery OTS require internet access or a login?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Refinery OTS runs 100% offline on your Android device with no account, API key, or backend server required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What chemical engineering concepts does Mission 01 teach?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mission 01 teaches safe startup of Shell-and-Tube Heat Exchanger E-101 upstream of Atmospheric Distillation Column C-101, including establishing Charge Pump P-101 flow before opening Hot Fluid Control Valve FCV-101, avoiding thermal shock (dT/dt above 15 degrees Celsius per step), preventing shell overpressure above 12.0 bar, and avoiding dry running."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What triggers an Emergency Shutdown (ESD) trip in the simulator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If any critical alarm (TAH-101 Thermal Shock, PAH-101 Overpressure, or PSL-101 Dry Running) remains active beyond the 7-second warning grace countdown, the DCS triggers an Emergency Shutdown trip and opens an engineering debrief explaining the mistake and real-world refinery consequence."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f111c;
+      --surface: #171a2b;
+      --surface-alt: #1f243a;
+      --border: #2e3554;
+      --text: #eef2ff;
+      --muted: #a6b0d0;
+      --cyan: #2dd4bf;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --green: #22c55e;
+      --radius: 12px;
+      --maxw: 1040px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header.topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 28, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand img {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    nav.nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.94rem;
+    }
+
+    nav.nav-links a { color: var(--muted); }
+    nav.nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.18;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: #081318;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 72ch;
+      margin: 0 0 26px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--cyan);
+    }
+
+    .alarm-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .alarm-tag.amber {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+
+    ol.sop-list {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    ol.sop-list li {
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    ol.sop-list li strong { color: var(--text); }
+
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item p {
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      nav.nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <img src="https://digitalai670-debug.github.io/Oil-refinery-/assets/refinery-ots-icon.png" alt="Refinery OTS app icon" width="40" height="40">
+        <span>Refinery OTS</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#download">Download APK</a>
+        <a href="#mission">Mission 01</a>
+        <a href="#alarms">Interlocks &amp; Alarms</a>
+        <a href="#sop">SOP Guide</a>
+        <a href="#specs">Specs</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge">Mission 01 · Unit E-101 · Android OTS</span>
+          <h1>Oil Refinery Heat Exchanger Simulator (Refinery OTS)</h1>
+          <p class="lead">
+            An offline native Android Operator Training Simulator (OTS) built with Kotlin and Jetpack Compose for Associate Chemical Engineering (ACET) students. Practice Distributed Control System (DCS) startup of Shell-and-Tube Heat Exchanger <code>E-101</code> safely before entering Distillation Column <code>C-101</code>.
+          </p>
+          <div class="cta-row" id="download">
+            <a class="btn-primary"
+               href="https://github.com/digitalai670-debug/Oil-refinery-/releases/latest/download/Refinery-OTS-v1.0.apk"
+               download="Refinery-OTS-v1.0.apk">
+              Download Refinery OTS v1.0 APK
+            </a>
+            <a class="btn-secondary"
+               href="https://github.com/digitalai670-debug/Oil-refinery-/releases"
+               target="_blank"
+               rel="noopener noreferrer">
+              View All GitHub Releases
+            </a>
+            <a class="btn-secondary"
+               href="https://github.com/digitalai670-debug/Oil-refinery-"
+               target="_blank"
+               rel="noopener noreferrer">
+              Source Code on GitHub
+            </a>
+          </div>
+          <div class="meta-strip">
+            <span>Android 7.0+ (API 24+)</span>
+            <span>·</span>
+            <span>100% Offline</span>
+            <span>·</span>
+            <span>Free &amp; Open Source</span>
+            <span>·</span>
+            <span>No Login Required</span>
+          </div>
+        </div>
+
+        <div class="panel-card" aria-label="Plant P&ID Schematic Preview">
+          <svg viewBox="0 0 420 270" width="420" height="270" role="img" aria-label="Simplified P&amp;ID diagram showing Charge Pump P-101, Heat Exchanger E-101, Hot Fluid Control Valve FCV-101, and Column C-101" style="width:100%;height:auto;display:block;">
+            <rect width="420" height="270" rx="10" fill="#101322" stroke="#2e3554"/>
+            <text x="18" y="26" fill="#2dd4bf" font-size="11" font-family="monospace" font-weight="700">PLANT P&amp;ID · E-101 PREHEAT TRAIN</text>
+            <!-- Crude feed line -->
+            <line x1="24" y1="125" x2="72" y2="125" stroke="#38bdf8" stroke-width="4"/>
+            <circle cx="96" cy="125" r="24" fill="#171a2b" stroke="#22c55e" stroke-width="3"/>
+            <text x="96" y="129" text-anchor="middle" fill="#eef2ff" font-size="11" font-family="monospace" font-weight="700">P-101</text>
+            <text x="96" y="164" text-anchor="middle" fill="#a6b0d0" font-size="10" font-family="monospace">120 m³/h</text>
+            <line x1="120" y1="125" x2="176" y2="125" stroke="#38bdf8" stroke-width="4"/>
+            <!-- Heat Exchanger E-101 -->
+            <rect x="176" y="92" width="110" height="66" rx="12" fill="#1f243a" stroke="#f59e0b" stroke-width="2.5"/>
+            <path d="M188 115 H274 M188 135 H274" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="231" y="109" text-anchor="middle" fill="#eef2ff" font-size="12" font-family="monospace" font-weight="700">E-101</text>
+            <text x="231" y="175" text-anchor="middle" fill="#f59e0b" font-size="10" font-family="monospace">30°C → 120°C</text>
+            <!-- Column C-101 -->
+            <line x1="286" y1="125" x2="342" y2="125" stroke="#f97316" stroke-width="4"/>
+            <rect x="342" y="64" width="52" height="128" rx="16" fill="#171a2b" stroke="#a6b0d0" stroke-width="2.5"/>
+            <text x="368" y="132" text-anchor="middle" fill="#eef2ff" font-size="12" font-family="monospace" font-weight="700">C-101</text>
+            <!-- Hot fluid valve FCV-101 -->
+            <line x1="231" y1="226" x2="231" y2="158" stroke="#ef4444" stroke-width="3"/>
+            <polygon points="219,192 243,182 243,202" fill="#f59e0b"/>
+            <polygon points="243,192 219,182 219,202" fill="#f59e0b"/>
+            <text x="231" y="246" text-anchor="middle" fill="#fca5a5" font-size="10" font-family="monospace" font-weight="700">FCV-101 (0–100%)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission">
+      <div class="wrap">
+        <h2>Mission 01: Crude Oil Preheating — Heat Exchanger Start-up</h2>
+        <p class="section-intro">
+          In a real petroleum refinery, cold crude oil is preheated before entering the fired furnace and Atmospheric Distillation Column <code>C-101</code>. Refinery OTS replaces passive textbook memorization with hands-on DCS control room decision-making.
+        </p>
+        <div class="grid-3">
+          <div class="panel-card">
+            <div class="stat-label">Target Outlet Temperature</div>
+            <div class="stat-value">30°C → 120°C</div>
+            <p>Ramp cold crude safely to 120°C while keeping heating rate below 15°C per step.</p>
+          </div>
+          <div class="panel-card">
+            <div class="stat-label">Shell Safe Pressure Envelope</div>
+            <div class="stat-value">≤ 12.0 bar</div>
+            <p>Starts at 2.0 bar with a warning threshold at 10.5 bar and trip interlock above 12.0 bar.</p>
+          </div>
+          <div class="panel-card">
+            <div class="stat-label">Nominal Charge Pump Flow</div>
+            <div class="stat-value">120 m³/h</div>
+            <p>Switch Charge Pump <code>P-101</code> ON before cracking Hot Fluid Valve <code>FCV-101</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="alarms">
+      <div class="wrap">
+        <h2>DCS Controls, Safety Interlocks, and Alarms</h2>
+        <p class="section-intro">
+          Every operator mistake triggers an active DCS alarm with a <strong>7-second grace countdown</strong>. If you do not mitigate the condition in time, the Emergency Shutdown (ESD) system trips the unit and presents an engineering debrief explaining the real-world refinery consequence.
+        </p>
+        <div class="grid-3">
+          <article class="panel-card">
+            <span class="alarm-tag">TAH-101 · dT/dt &gt; 15°C/step</span>
+            <h3>Thermal Shock Risk</h3>
+            <p>
+              Triggered when <code>FCV-101</code> is opened too rapidly while crude is cold. Rapid differential thermal expansion stresses shell-and-tube joints and tubesheets, risking cracking and internal cross-contamination.
+            </p>
+          </article>
+          <article class="panel-card">
+            <span class="alarm-tag amber">PAH-101 · P &gt; 12.0 bar</span>
+            <h3>Shell Overpressure Alarm</h3>
+            <p>
+              Triggered when excessive hot fluid valve duty pushes shell pressure past 12.0 bar. Overpressure lifts Pressure Safety Valves (PSV) to the flare header and risks flange gasket blowout.
+            </p>
+          </article>
+          <article class="panel-card">
+            <span class="alarm-tag">PSL-101 · VALVE OPEN / PUMP OFF</span>
+            <h3>Dry Running / Pump Damage</h3>
+            <p>
+              Triggered when <code>FCV-101</code> is opened above 5% while Charge Pump <code>P-101</code> is OFF. Stagnant crude overheats, vaporizes, and cokes inside tubes while exposing pump seals to dry-run burnout.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sop">
+      <div class="wrap">
+        <h2>Standard Operating Procedure (SOP) Walkthrough</h2>
+        <p class="section-intro">
+          Follow these industrial DCS startup steps inside the app (or toggle the built-in <strong>SOP Guide</strong> switch) to achieve a 100% Safety Score and high Efficiency Score:
+        </p>
+        <div class="panel-card">
+          <ol class="sop-list">
+            <li><strong>Step 1 — Start Mission &amp; Charge Pump:</strong> Tap <em>Start Mission</em>, then turn Charge Pump <code>P-101</code> <strong>ON</strong> so tube-side crude circulation reaches 120 m³/h.</li>
+            <li><strong>Step 2 — Crack FCV-101 Gradually:</strong> Use the <code>FCV-101</code> slider or <code>±5%</code> step buttons to raise hot fluid flow in 15–20% increments so heating rate stays below 15°C/step.</li>
+            <li><strong>Step 3 — Stabilize at 120°C:</strong> Monitor shell pressure (keep ≤ 12.0 bar) and let crude outlet temperature stabilize smoothly at 120°C without active alarms.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="specs">
+      <div class="wrap">
+        <h2>Technical Specifications and APK Installation</h2>
+        <p class="section-intro">
+          Built specifically for reliable classroom, lab, and self-study use on Android smartphones without requiring internet access.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Application Name</td>
+              <td>Refinery OTS (<code>com.aistudio.refineryots.kxmpqr</code>)</td>
+            </tr>
+            <tr>
+              <td>Android Compatibility</td>
+              <td>Android 7.0 Nougat (API 24) through Android 16 (Target SDK 36)</td>
+            </tr>
+            <tr>
+              <td>Technology Stack</td>
+              <td>Native Kotlin, Jetpack Compose (Material 3), Coroutines StateFlow</td>
+            </tr>
+            <tr>
+              <td>Scoring Metrics</td>
+              <td>Safety Score (0–100), Efficiency Score (35–100), Elapsed Time</td>
+            </tr>
+            <tr>
+              <td>Network Requirement</td>
+              <td>None — 100% offline simulation engine</td>
+            </tr>
+            <tr>
+              <td>Direct APK Package</td>
+              <td><a href="https://github.com/digitalai670-debug/Oil-refinery-/releases/latest/download/Refinery-OTS-v1.0.apk" download="Refinery-OTS-v1.0.apk">Refinery-OTS-v1.0.apk (Latest GitHub Release)</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item" open>
+          <summary>How do I download and install the Refinery OTS Android APK?</summary>
+          <p>
+            Tap the <strong>Download Refinery OTS v1.0 APK</strong> button at the top of this page to download <code>Refinery-OTS-v1.0.apk</code> directly from GitHub Releases. Open the file on your Android 7.0+ phone and enable "Install unknown apps" for your browser or file manager if prompted.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Does Refinery OTS require internet access or a login?</summary>
+          <p>
+            No. All heat exchanger physics, alarm interlocks, and DCS graphics run locally on your Android device 100% offline.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>What chemical engineering concepts does Mission 01 teach?</summary>
+          <p>
+            Mission 01 covers safe startup of Shell-and-Tube Heat Exchanger <code>E-101</code> upstream of Atmospheric Distillation Column <code>C-101</code>, including pump circulation sequencing, gradual valve ramping, thermal shock prevention, shell pressure control, and fuel-gas energy recovery.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>What triggers an Emergency Shutdown (ESD) trip in the simulator?</summary>
+          <p>
+            If any active alarm (<code>TAH-101</code> Thermal Shock, <code>PAH-101</code> Overpressure, or <code>PSL-101</code> Dry Running) is not resolved within the 7-second countdown timer, the DCS executes an Emergency Shutdown trip and opens an engineering debrief dialog.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>Refinery OTS · Open-Source ACET Chemical Engineering Simulator</span>
+      <span>
+        <a href="https://github.com/digitalai670-debug/Oil-refinery-" target="_blank" rel="noopener noreferrer">GitHub Repository</a> ·
+        <a href="https://github.com/digitalai670-debug/Oil-refinery-/releases/latest" target="_blank" rel="noopener noreferrer">Latest APK Release</a> ·
+        <a href="https://digitalai670-debug.github.io/Oil-refinery-/sitemap.xml">Sitemap</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
