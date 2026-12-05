@@ -107,20 +107,20 @@ jobs:
         run: |
           TAG_NAME="v1.0.0"
 
-          cat > release-notes.md <<'EOF'
-## Refinery OTS — Crude Oil Preheating Simulator (Android APK)
-
-Download and install **Refinery OTS** directly on Android 7.0+ (API 24+) devices. No Google Play account or internet connection required after installation.
-
-### Direct Download
-- Click **`Refinery-OTS-v1.0.apk`** under **Assets** below to download and install on your Android phone.
-
-### Highlights
-- **Mission 01 — Unit E-101:** Preheat cold crude oil (`30°C` -> `120°C`) upstream of Atmospheric Distillation Column `C-101`
-- **Interactive DCS / HMI Console:** Charge Pump `P-101`, Hot Fluid Valve `FCV-101` (`0–100%` + `±5%` step buttons), live gauges & P&ID schematic
-- **Safety Interlocks & ESD:** `TAH-101` Thermal Shock, `PAH-101` Overpressure, `PSL-101` Dry Running with 7-second warning countdown and engineering debrief
-- **100% Offline:** Designed for Associate Chemical Engineering (ACET) students
-EOF
+          printf '%s\n' \
+            "## Refinery OTS — Crude Oil Preheating Simulator (Android APK)" \
+            "" \
+            "Download and install **Refinery OTS** directly on Android 7.0+ (API 24+) devices. No Google Play account or internet connection required after installation." \
+            "" \
+            "### Direct Download" \
+            "- Click **Refinery-OTS-v1.0.apk** under **Assets** below to download and install on your Android phone." \
+            "" \
+            "### Highlights" \
+            "- **Mission 01 — Unit E-101:** Preheat cold crude oil (30C to 120C) upstream of Atmospheric Distillation Column C-101" \
+            "- **Interactive DCS / HMI Console:** Charge Pump P-101, Hot Fluid Valve FCV-101 (0-100% + +/-5% step buttons), live gauges & P&ID schematic" \
+            "- **Safety Interlocks & ESD:** TAH-101 Thermal Shock, PAH-101 Overpressure, PSL-101 Dry Running with 7-second warning countdown and engineering debrief" \
+            "- **100% Offline:** Designed for Associate Chemical Engineering (ACET) students" \
+            > release-notes.md
 
           if gh release view "$TAG_NAME" >/dev/null 2>&1; then
             gh release edit "$TAG_NAME" --title "Refinery OTS $TAG_NAME — Android APK" --notes-file release-notes.md --latest
